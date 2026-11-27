@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check every apt package the provisioner asks for against Ubuntu archive indexes.
 
-Reads data/packages.txt, fetches the binary package indexes (main + universe, amd64)
+Reads data/packages.txt, fetches the binary package indexes (all four components, amd64)
 for each suite, and reports per package: available in resolute (26.04), available in
 noble (24.04), or missing. Writes out/apt-check.tsv and prints a summary.
 
@@ -16,7 +16,8 @@ HERE = pathlib.Path(__file__).resolve().parent.parent
 MIRROR = "http://archive.ubuntu.com/ubuntu"
 SUITES = {"resolute": "26.04", "noble": "24.04"}
 POCKETS = ["", "-updates", "-security"]
-COMPONENTS = ["main", "universe"]
+# restricted and multiverse too: the VirtualBox guest packages are in multiverse.
+COMPONENTS = ["main", "restricted", "universe", "multiverse"]
 
 
 def load_index(suite_pocket: str, component: str) -> set[str]:

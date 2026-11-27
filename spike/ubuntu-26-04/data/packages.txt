@@ -1,5 +1,14 @@
 # Apt packages the provisioner asks for, grouped by where they come from (install/*.sh).
 # Format: <module> <package>. Read by scripts/check-apt-packages.py.
+# Left out: the CUDA and ROCm packages bin/noc-gpu installs from NVIDIA's and AMD's own repositories.
+01b_vm_guest qemu-guest-agent
+01b_vm_guest spice-vdagent
+01b_vm_guest open-vm-tools
+01b_vm_guest open-vm-tools-desktop
+01b_vm_guest virtualbox-guest-utils
+01b_vm_guest virtualbox-guest-x11
+01b_vm_guest linux-tools-virtual
+01b_vm_guest linux-cloud-tools-virtual
 01_system build-essential
 01_system curl
 01_system wget
@@ -77,3 +86,10 @@
 04b_apps zoxide
 04b_apps inxi
 04c_policy libfuse2t64
+optional_local_llm pipx
+noc_gpu pciutils
+noc_gpu ubuntu-drivers-common
+noc_gpu mesa-vulkan-drivers
+noc_gpu vulkan-tools
+noc_gpu libvulkan1
+noc_disk fdisk

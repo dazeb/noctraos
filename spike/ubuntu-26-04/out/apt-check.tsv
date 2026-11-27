@@ -1,4 +1,12 @@
 module	package	resolute	noble	verdict
+01b_vm_guest	qemu-guest-agent	yes	yes	ok
+01b_vm_guest	spice-vdagent	yes	yes	ok
+01b_vm_guest	open-vm-tools	yes	yes	ok
+01b_vm_guest	open-vm-tools-desktop	yes	yes	ok
+01b_vm_guest	virtualbox-guest-utils	yes	yes	ok
+01b_vm_guest	virtualbox-guest-x11	yes	yes	ok
+01b_vm_guest	linux-tools-virtual	yes	yes	ok
+01b_vm_guest	linux-cloud-tools-virtual	yes	yes	ok
 01_system	build-essential	yes	yes	ok
 01_system	curl	yes	yes	ok
 01_system	wget	yes	yes	ok
@@ -76,3 +84,10 @@ module	package	resolute	noble	verdict
 04b_apps	zoxide	yes	yes	ok
 04b_apps	inxi	yes	yes	ok
 04c_policy	libfuse2t64	yes	yes	ok
+optional_local_llm	pipx	yes	yes	ok
+noc_gpu	pciutils	yes	yes	ok
+noc_gpu	ubuntu-drivers-common	yes	yes	ok
+noc_gpu	mesa-vulkan-drivers	yes	yes	ok
+noc_gpu	vulkan-tools	yes	yes	ok
+noc_gpu	libvulkan1	yes	yes	ok
+noc_disk	fdisk	yes	yes	ok

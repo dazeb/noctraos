@@ -15,15 +15,16 @@ Delete this directory to abandon the spike. Nothing under `install/`, `iso/` or 
 - **Dev box is already Ubuntu 26.04.1 LTS** with GNOME Shell 50.1 and kernel 7.0. Useful as a reference, but the repo
   rule is that `install.sh` never runs here; runtime tests go in a VM.
 - **The three GNOME extensions pin `"shell-version": ["46"]`.** GNOME 50 needs them ported and tested.
-- **Apt:** 77 packages the provisioner asks for were checked against the resolute and noble indexes
-  (`scripts/check-apt-packages.py`, output `out/apt-check.tsv`). 73 are available on resolute. Four are not:
+- **Apt:** 92 package entries (the provisioner, including the VM guest tools, local AI, GPU and disk
+  helpers; NVIDIA and AMD repository packages left out) were checked against the resolute and noble indexes
+  (`scripts/check-apt-packages.py`, output `out/apt-check.tsv`). 88 are available on resolute. Four are not:
   - `libfuse2`: expected. The provisioner already prefers `libfuse2t64`.
   - `code`: comes from Microsoft's repo, not the Ubuntu archive. Microsoft's `dists/stable` answers (HTTP 200); not yet confirmed for resolute.
   - `nautilus-extension-gnome-terminal`: GNOME Terminal is replaced by Ptyxis on 26.04 (Ptyxis 50.1 is on the dev box). Module 01 already treats this package as optional.
   - `tldr`: present in noble only. `tealdeer` is the likely replacement; not yet confirmed.
-- **Zorin references: 103** (`scripts/zorin-couplings.sh` → `out/zorin-couplings.tsv`). Grouped:
-  - ISO remaster tooling only, which disappears on a stock-base build: `iso/rebrand-labels.sh` 17, `iso/boot-theme.sh` 11, `iso/strip-census.sh` 7, `iso/build-local.sh` 3, `iso/setup-release-runner.sh` 3, `iso/build-release.sh` 2, `iso/build-nightly.sh` 1, `iso/initrd-theme.py` 1. About 45.
-  - Install-side, these need real work: `install/04c_app_policy.sh` 16, the shell theme (`configs/theme/gnome-shell.css(.in)` 22, `install/08_shell_theme.sh` 6, `scripts/build-desktop-theme.py` 2), `branding/setup-branding.py` 2, `install/06`, `install/10`, `install/00` and `install/01` 1–2 each, `control/pages.py` 1.
+- **Zorin references: 168** (`scripts/zorin-couplings.sh` → `out/zorin-couplings.tsv`). Grouped:
+  - ISO remaster tooling only, which disappears on a stock-base build, 70: `iso/rebrand-labels.sh` 28, `iso/boot-theme.sh` 13, `iso/strip-census.sh` 9, `iso/build-noctraos-iso.sh` 8, `iso/setup-release-runner.sh` 4, `iso/build-local.sh` 3, `iso/build-release.sh` 2, `iso/build-nightly.sh` 1, `iso/initrd-theme.py` 1, `iso/preseed/noctraos.seed.in` 1.
+  - Everything else, 98, needs review (some are comments): the branding extension `stylesheet.css` 19 and its other files 5, `install/04c_app_policy.sh` 18, the shell theme (`configs/theme/gnome-shell.css(.in)` 22, `install/08_shell_theme.sh` 7, `scripts/build-desktop-theme.py` 2), `extensions/noctraos-start` 3, `branding/setup-branding.py` 2, `install/00`, `01`, `04b`, `06` and `10`, the ownership migration and table, theme and gsettings configs, `control/pages.py`, `bin/noctraos-appearance`.
 - **Hard dependency, Zorin Taskbar:** `branding/setup-branding.py` reads the `org.gnome.shell.extensions.zorin-taskbar` schema
   to build the dock. Stock Ubuntu has no such schema; it has Ubuntu Dock (`dash-to-dock`). The dock layout must be rewritten.
 - **Hard dependency, Zorin Menu:** `extensions/noctraos-start` hooks Zorin's menu API (`menuButtons`), and

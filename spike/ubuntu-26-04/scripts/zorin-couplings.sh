@@ -8,8 +8,7 @@ OUT="$HERE/out/zorin-couplings.tsv"
 mkdir -p "$HERE/out"
 cd "$REPO"
 printf 'file\tline\ttoken\ttext\n' > "$OUT"
-grep -rniE 'zorin' install bin extensions branding configs scripts iso control search migrations assets/icons 2>/dev/null \
-  | grep -viE 'Zorin OS 18\.1 \(Ubuntu|NoctraOS' \
+grep -rniIE 'zorin' install bin extensions branding configs scripts iso control search migrations assets/icons 2>/dev/null \
   | while IFS=: read -r file line rest; do
       token="$(printf '%s' "$rest" | grep -oiE 'zorin[a-z0-9_.-]*' | head -1)"
       text="$(printf '%s' "$rest" | sed 's/^[[:space:]]*//' | cut -c1-160)"

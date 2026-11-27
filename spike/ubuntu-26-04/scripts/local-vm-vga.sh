@@ -36,8 +36,9 @@ mkdir -p "$VM_DIR"
 ssh_opts=(-p "$VM_SSH_PORT" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
           -o PreferredAuthentications=password -o PubkeyAuthentication=no -o ConnectTimeout=8 -o LogLevel=ERROR)
 askpass() {  # ssh asks for the password through a throwaway helper (no sshpass needed)
-  printf '#!/bin/sh\necho %s\n' "$VM_PASSWORD" > "$VM_DIR/askpass.sh"; chmod 700 "$VM_DIR/askpass.sh"
-  export SSH_ASKPASS="$VM_DIR/askpass.sh" SSH_ASKPASS_REQUIRE=force
+  # The helper reads the password from the environment, so it is never written into VM_DIR.
+  printf '#!/bin/sh\nprintf "%%s\\n" "$SPIKE_ASKPASS_PASSWORD"\n' > "$VM_DIR/askpass.sh"; chmod 700 "$VM_DIR/askpass.sh"
+  export SPIKE_ASKPASS_PASSWORD="$VM_PASSWORD" SSH_ASKPASS="$VM_DIR/askpass.sh" SSH_ASKPASS_REQUIRE=force
 }
 monitor() {  # send HMP commands
   python3 - "$MON" "$@" <<'PY'
