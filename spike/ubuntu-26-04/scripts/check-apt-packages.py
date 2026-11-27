@@ -13,7 +13,7 @@ import sys
 import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
-MIRROR = "http://archive.ubuntu.com/ubuntu"
+MIRROR = "https://archive.ubuntu.com/ubuntu"
 SUITES = {"resolute": "26.04", "noble": "24.04"}
 POCKETS = ["", "-updates", "-security"]
 # restricted and multiverse too: the VirtualBox guest packages are in multiverse.
@@ -23,6 +23,9 @@ COMPONENTS = ["main", "restricted", "universe", "multiverse"]
 def load_index(suite_pocket: str, component: str) -> set[str]:
     url = f"{MIRROR}/dists/{suite_pocket}/{component}/binary-amd64/Packages.gz"
     with urllib.request.urlopen(url, timeout=120) as resp:
+        # urllib follows a redirect to plain HTTP without complaint; TLS is what vouches for these lists.
+        if not resp.geturl().startswith("https://"):
+            raise RuntimeError(f"{url} was redirected off HTTPS to {resp.geturl()}")
         data = gzip.decompress(resp.read()).decode("utf-8", "replace")
     names = set()
     for line in data.splitlines():
